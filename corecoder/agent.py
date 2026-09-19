@@ -31,6 +31,7 @@ class Agent:
         max_rounds: int = 50,
         permission=None,
         hooks=None,
+        system_prompt_override: str | None = None,
     ):
         self.llm = llm
         self.tools = tools if tools is not None else ALL_TOOLS
@@ -40,7 +41,11 @@ class Agent:
         self.messages: list[dict] = []
         self.context = ContextManager(max_tokens=max_context_tokens)
         self.max_rounds = max_rounds
-        self._system = system_prompt(self.tools)
+        self._system = (
+            system_prompt_override
+            if system_prompt_override is not None
+            else system_prompt(self.tools)
+        )
         self.plan_mode = False  # toggled by /plan; while on, mutating tools are refused
 
         # wire up sub-agent capability

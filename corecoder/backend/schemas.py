@@ -70,3 +70,29 @@ class SearchRequest(BaseModel):
         min_length=1,
         max_length=4000,
     )
+
+
+class CreatePromptRequest(BaseModel):
+    name: str = Field(
+        min_length=1,
+        max_length=100,
+        pattern=r"^[a-zA-Z][a-zA-Z0-9_-]*$",
+    )
+
+    description: str | None = Field(
+        default=None,
+        max_length=500,
+    )
+
+
+class CreatePromptVersionRequest(BaseModel):
+    version: str = Field(
+        min_length=1,
+        max_length=32,
+        pattern=r"^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
+    )
+
+    content: str = Field(
+        min_length=1,
+        max_length=65_535,
+    )

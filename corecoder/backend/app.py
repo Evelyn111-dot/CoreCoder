@@ -5,6 +5,10 @@ import threading
 import uuid
 from typing import Annotated
 
+from .prompt_repository import PromptRepository
+from .prompt_service import PromptService
+from corecoder.prompt import system_prompt
+
 from fastapi.openapi.utils import get_openapi
 
 from .file_storage import FileStorage
@@ -39,6 +43,8 @@ from .schemas import (
     IngestRequest,
     SearchRequest,
     SessionRequest,
+    CreatePromptRequest,
+    CreatePromptVersionRequest,
 )
 from .services import (
     KnowledgeService,
@@ -94,28 +100,40 @@ def create_app(
     )
 
     def agent_factory():
+        tools = [
+            ReadFileTool(),
+            GrepTool(),
+            GlobTool(),
+            KnowledgeSearchTool(
+                rag,
+                max_top_k=(
+                    settings.rag_max_top_k
+                ),
+            ),
+        ]
+
+        built_in_prompt = system_prompt(
+            tools
+        )
+
+        managed_prompt = (
+                prompts.render_published(
+                    "agent_system",
+                    base_prompt=built_in_prompt,
+                )
+                or built_in_prompt
+        )
+
         return Agent(
             llm,
-            [
-                ReadFileTool(),
-                GrepTool(),
-                GlobTool(),
-                KnowledgeSearchTool(
-                    rag,
-                    max_top_k=(
-                        settings
-                        .rag_max_top_k
-                    ),
-                ),
-            ],
+            tools,
             max_context_tokens=(
-                settings
-                .agent_max_context_tokens
+                settings.agent_max_context_tokens
             ),
             max_rounds=(
-                settings
-                .agent_max_rounds
+                settings.agent_max_rounds
             ),
+            system_prompt_override=managed_prompt,
         )
 
     sessions = SessionService(
@@ -140,6 +158,14 @@ def create_app(
         file_storage=file_storage,
     )
 
+    prompt_repository = PromptRepository(
+        database
+    )
+
+    prompts = PromptService(
+        prompt_repository
+    )
+
     app = FastAPI(
         title=settings.app_name,
         version="0.7.0",
@@ -148,6 +174,7 @@ def create_app(
     app.state.database = database
     app.state.sessions = sessions
     app.state.knowledge = knowledge
+    app.state.prompts = prompts
 
     @app.get("/health")
     def health():
@@ -531,6 +558,110 @@ def create_app(
                 ),
             },
         )
+
+    @app.post(
+        "/v1/prompts",
+        status_code=201,
+    )
+    def create_prompt(
+            body: CreatePromptRequest,
+    ):
+        try:
+            return prompts.create_template(
+                body.name,
+                body.description,
+            )
+        except IntegrityError as error:
+            raise HTTPException(
+                status_code=409,
+                detail="Prompt 名称已经存在",
+            ) from error
+
+    @app.get("/v1/prompts")
+    def list_prompts():
+        return {
+            "items": prompts.list_templates()
+        }
+
+    @app.post(
+        "/v1/prompts/{name}/versions",
+        status_code=201,
+    )
+    def create_prompt_version(
+            name: str,
+            body: CreatePromptVersionRequest,
+    ):
+        try:
+            return prompts.create_version(
+                name=name,
+                version=body.version,
+                content=body.content,
+            )
+        except LookupError as error:
+            raise HTTPException(
+                status_code=404,
+                detail=str(error),
+            ) from error
+        except IntegrityError as error:
+            raise HTTPException(
+                status_code=409,
+                detail="该 Prompt 版本已经存在",
+            ) from error
+
+    @app.get(
+        "/v1/prompts/{name}/versions"
+    )
+    def list_prompt_versions(
+            name: str,
+    ):
+        try:
+            return {
+                "items": prompts.list_versions(
+                    name
+                )
+            }
+        except LookupError as error:
+            raise HTTPException(
+                status_code=404,
+                detail=str(error),
+            ) from error
+
+    @app.post(
+        "/v1/prompts/{name}/versions/"
+        "{version}/publish"
+    )
+    def publish_prompt_version(
+            name: str,
+            version: str,
+    ):
+        try:
+            return prompts.publish(
+                name,
+                version,
+            )
+        except LookupError as error:
+            raise HTTPException(
+                status_code=404,
+                detail=str(error),
+            ) from error
+
+    @app.get(
+        "/v1/prompts/{name}/published"
+    )
+    def get_published_prompt(
+            name: str,
+    ):
+        published = prompts.get_published(
+            name
+        )
+
+        if published is None:
+            raise HTTPException(
+                status_code=404,
+                detail="该 Prompt 尚未发布版本",
+            )
+
+        return published
 
     @app.post(
         "/v1/agent/reset"
