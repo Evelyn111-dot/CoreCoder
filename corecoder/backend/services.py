@@ -476,13 +476,15 @@ class KnowledgeService:
         )
 
         try:
-            chunk_count = (
-                self.pipeline
-                .ingest_paths(
-                    [path],
-                    chunk_size,
-                    chunk_overlap,
-                )
+            chunk_count = self.pipeline.ingest_paths(
+                paths=[path],
+                chunk_size=chunk_size,
+                chunk_overlap=chunk_overlap,
+                metadata={
+                    "knowledge_base_id": knowledge_base_id,
+                    "document_id": document_id,
+                    "file_name": file_name,
+                },
             )
 
             self.repository.mark_completed(

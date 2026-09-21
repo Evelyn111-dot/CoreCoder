@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "knowledge_bases": [
+    {
+      "key": "01_airline",
+      "name": "星云航空业务知识库",
+      "description": "票价、会员、行李、退改签、积分和异常航班规则",
+      "files": [
+        "fare_products.pdf",
+        "irregular_operations.pdf",
+        "member_benefits.docx",
+        "points_redemption.docx",
+        "children_and_infants.md",
+        "refund_and_change.txt"
+      ]
+    },
+    {
+      "key": "02_engineering",
+      "name": "企业研发规范知识库",
+      "description": "Git、日志、接口、数据库、发布和安全开发规范",
+      "files": [
+        "security_standard.pdf",
+        "api_design.docx",
+        "release_process.docx",
+        "git_and_review.md",
+        "logging_rules.py",
+        "transaction_policy.java"
+      ]
+    },
+    {
+      "key": "03_code",
+      "name": "代码实现知识库",
+      "description": "Python、Java、TypeScript、JavaScript、Go和C++代码实现",
+      "files": [
+        "prompt_service.py",
+        "document_loader.py",
+        "TicketService.java",
+        "GlobalExceptionHandler.java",
+        "sse_client.ts",
+        "worker_pool.go"
+      ]
+    },
+    {
+      "key": "04_hr",
+      "name": "人事行政制度知识库",
+      "description": "考勤、请假、差旅、报销、设备和实习生管理制度",
+      "files": [
+        "attendance_policy.pdf",
+        "travel_policy.pdf",
+        "leave_policy.docx",
+        "equipment_policy.docx",
+        "internship_rules.docx",
+        "expense_rules.md"
+      ]
+    }
+  ]
+}

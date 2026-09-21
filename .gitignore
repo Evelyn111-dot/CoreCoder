@@ -21,3 +21,6 @@ venv/
 .idea/
 *.iml
 knowledge/*/
+data/qdrant/
+CoreCoder_RAG_Benchmark/knowledge_base_ids.json
+CoreCoder_RAG_Benchmark/failed_cases.json

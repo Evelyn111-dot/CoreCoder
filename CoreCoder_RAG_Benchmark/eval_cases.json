@@ -1,0 +1,1583 @@
+[
+  {
+    "id": "AIR-F01",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "星云特惠票包含多少免费托运行李？",
+    "relevant_documents": [
+      "fare_products.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Nebula Saver Fare",
+        "0 kg"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-F02",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "标准经济票包含多少免费托运行李？",
+    "relevant_documents": [
+      "fare_products.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Standard Economy",
+        "20 kg"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-F03",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "灵活经济票包含多少免费托运行李？",
+    "relevant_documents": [
+      "fare_products.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Flexible Economy",
+        "30 kg"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-F04",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "商务尊享票包含多少免费托运行李？",
+    "relevant_documents": [
+      "fare_products.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Business Premium",
+        "40 kg"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-I01",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "航班被航空公司取消后可以如何处理？",
+    "relevant_documents": [
+      "irregular_operations.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "cancelled flight",
+        "free change",
+        "full refund"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-I02",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "航班延误四小时可以获得多少餐券？",
+    "relevant_documents": [
+      "irregular_operations.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "four hours",
+        "CNY 80"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-I03",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "天气原因导致航班异常是否提供现金赔偿？",
+    "relevant_documents": [
+      "irregular_operations.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Weather disruption",
+        "does not provide cash compensation"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-I04",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "非自愿变更与自愿票价限制冲突时谁优先？",
+    "relevant_documents": [
+      "irregular_operations.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "irregular-operation rule",
+        "overrides"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-M01",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "银卡会员购买标准经济票增加多少行李？",
+    "relevant_documents": [
+      "member_benefits.docx"
+    ],
+    "relevant_groups": [
+      [
+        "Silver members",
+        "5 kg"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-M02",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "金卡会员购买标准经济票增加多少行李？",
+    "relevant_documents": [
+      "member_benefits.docx"
+    ],
+    "relevant_groups": [
+      [
+        "Gold members",
+        "10 kg"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-M03",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "黑钻会员购买标准经济票增加多少行李？",
+    "relevant_documents": [
+      "member_benefits.docx"
+    ],
+    "relevant_groups": [
+      [
+        "Black Diamond",
+        "20 kg"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-M04",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "会员附加行李是否适用于星云特惠票？",
+    "relevant_documents": [
+      "member_benefits.docx"
+    ],
+    "relevant_groups": [
+      [
+        "never applies",
+        "Nebula Saver Fare"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-P01",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "黑钻会员800积分可以兑换什么？",
+    "relevant_documents": [
+      "points_redemption.docx"
+    ],
+    "relevant_groups": [
+      [
+        "10 kg baggage voucher",
+        "800 points"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-P02",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "贵宾休息室券需要多少积分且有效期多久？",
+    "relevant_documents": [
+      "points_redemption.docx"
+    ],
+    "relevant_groups": [
+      [
+        "1200 points",
+        "90 days"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-P03",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "奖励机票至少需要多少积分？",
+    "relevant_documents": [
+      "points_redemption.docx"
+    ],
+    "relevant_groups": [
+      [
+        "Reward tickets",
+        "6000 points"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-P04",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "账户无活动时积分多久过期？",
+    "relevant_documents": [
+      "points_redemption.docx"
+    ],
+    "relevant_groups": [
+      [
+        "24 months",
+        "expire"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-C01",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "儿童客票的托运行李额度如何确定？",
+    "relevant_documents": [
+      "children_and_infants.md"
+    ],
+    "relevant_groups": [
+      [
+        "与同产品成人票一致"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-C02",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "婴儿票包含哪些行李权益？",
+    "relevant_documents": [
+      "children_and_infants.md"
+    ],
+    "relevant_groups": [
+      [
+        "10千克",
+        "可折叠婴儿车"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-C03",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "无人陪伴儿童服务适用于什么年龄？",
+    "relevant_documents": [
+      "children_and_infants.md"
+    ],
+    "relevant_groups": [
+      [
+        "5至12周岁"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-C04",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "一个成人最多可以陪同几名婴儿？",
+    "relevant_documents": [
+      "children_and_infants.md"
+    ],
+    "relevant_groups": [
+      [
+        "最多陪同两名婴儿"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-R01",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "标准经济票起飞24小时前退票手续费是多少？",
+    "relevant_documents": [
+      "refund_and_change.txt"
+    ],
+    "relevant_groups": [
+      [
+        "票面价10%"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-R02",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "灵活经济票何时可以免费改签一次？",
+    "relevant_documents": [
+      "refund_and_change.txt"
+    ],
+    "relevant_groups": [
+      [
+        "起飞2小时前",
+        "免费改签一次"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-R03",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "星云特惠票能否自愿改签？",
+    "relevant_documents": [
+      "refund_and_change.txt"
+    ],
+    "relevant_groups": [
+      [
+        "不得自愿改签"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "AIR-R04",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "误购保护需要满足什么时间条件？",
+    "relevant_documents": [
+      "refund_and_change.txt"
+    ],
+    "relevant_groups": [
+      [
+        "购票30分钟内",
+        "不少于24小时"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-S01",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "生产日志能否记录密码或访问令牌？",
+    "relevant_documents": [
+      "security_standard.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "must never contain",
+        "passwords",
+        "access tokens"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-S02",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "密钥应该存放在哪里？",
+    "relevant_documents": [
+      "security_standard.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "approved secret manager"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-S03",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "严重漏洞应当在多久内修复？",
+    "relevant_documents": [
+      "security_standard.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Critical vulnerabilities",
+        "24 hours"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-S04",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "依赖扫描在什么时候运行？",
+    "relevant_documents": [
+      "security_standard.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "every pull request"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-A01",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "公共REST接口使用什么版本前缀？",
+    "relevant_documents": [
+      "api_design.docx"
+    ],
+    "relevant_groups": [
+      [
+        "/v1 prefix"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-A02",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "分页默认数量和最大数量分别是多少？",
+    "relevant_documents": [
+      "api_design.docx"
+    ],
+    "relevant_groups": [
+      [
+        "20 items",
+        "100 items"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-A03",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "幂等写请求使用哪个请求头？",
+    "relevant_documents": [
+      "api_design.docx"
+    ],
+    "relevant_groups": [
+      [
+        "Idempotency-Key"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-A04",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "错误响应必须包含哪些字段？",
+    "relevant_documents": [
+      "api_design.docx"
+    ],
+    "relevant_groups": [
+      [
+        "code",
+        "message",
+        "request_id"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-R01",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "生产发布需要几名审核人？",
+    "relevant_documents": [
+      "release_process.docx"
+    ],
+    "relevant_groups": [
+      [
+        "two reviewers"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-R02",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "数据库迁移应在应用部署前还是后执行？",
+    "relevant_documents": [
+      "release_process.docx"
+    ],
+    "relevant_groups": [
+      [
+        "before application deployment"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-R03",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "五分钟错误率超过多少时触发回滚？",
+    "relevant_documents": [
+      "release_process.docx"
+    ],
+    "relevant_groups": [
+      [
+        "exceeds 2 percent"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-R04",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "周五生产发布需要谁批准？",
+    "relevant_documents": [
+      "release_process.docx"
+    ],
+    "relevant_groups": [
+      [
+        "director approval"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-G01",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "功能分支应该如何命名？",
+    "relevant_documents": [
+      "git_and_review.md"
+    ],
+    "relevant_groups": [
+      [
+        "feature/工单号-简述"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-G02",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "Git提交信息采用什么格式？",
+    "relevant_documents": [
+      "git_and_review.md"
+    ],
+    "relevant_groups": [
+      [
+        "type(scope): subject"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-G03",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "单个PR建议不超过多少行有效变更？",
+    "relevant_documents": [
+      "git_and_review.md"
+    ],
+    "relevant_groups": [
+      [
+        "不超过400行"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-G04",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "PR作者能否批准自己的提交？",
+    "relevant_documents": [
+      "git_and_review.md"
+    ],
+    "relevant_groups": [
+      [
+        "不得批准"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-L01",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "日志必须包含哪个链路字段？",
+    "relevant_documents": [
+      "logging_rules.py"
+    ],
+    "relevant_groups": [
+      [
+        "trace_id"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-L02",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "业务异常应使用什么日志级别？",
+    "relevant_documents": [
+      "logging_rules.py"
+    ],
+    "relevant_groups": [
+      [
+        "WARNING"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-L03",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "系统不可恢复错误使用什么级别？",
+    "relevant_documents": [
+      "logging_rules.py"
+    ],
+    "relevant_groups": [
+      [
+        "ERROR"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-L04",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "手机号在日志中如何脱敏？",
+    "relevant_documents": [
+      "logging_rules.py"
+    ],
+    "relevant_groups": [
+      [
+        "前三位",
+        "后四位"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-T01",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "订单创建事务超时时间是多少？",
+    "relevant_documents": [
+      "transaction_policy.java"
+    ],
+    "relevant_groups": [
+      [
+        "3秒"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-T02",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "只读查询使用什么事务配置？",
+    "relevant_documents": [
+      "transaction_policy.java"
+    ],
+    "relevant_groups": [
+      [
+        "readOnly"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-T03",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "远程HTTP调用能否放在数据库事务内？",
+    "relevant_documents": [
+      "transaction_policy.java"
+    ],
+    "relevant_groups": [
+      [
+        "不得放在数据库事务内"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "ENG-T04",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "库存扣减使用什么隔离级别？",
+    "relevant_documents": [
+      "transaction_policy.java"
+    ],
+    "relevant_groups": [
+      [
+        "REPEATABLE_READ"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-P01",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "哪个方法负责发布Prompt版本？",
+    "relevant_documents": [
+      "prompt_service.py"
+    ],
+    "relevant_groups": [
+      [
+        "publish_version"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-P02",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "Prompt内容使用什么算法计算校验值？",
+    "relevant_documents": [
+      "prompt_service.py"
+    ],
+    "relevant_groups": [
+      [
+        "SHA256"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-P03",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "找不到Prompt模板时抛出什么异常？",
+    "relevant_documents": [
+      "prompt_service.py"
+    ],
+    "relevant_groups": [
+      [
+        "PromptNotFoundError"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-P04",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "哪个方法负责渲染已发布Prompt？",
+    "relevant_documents": [
+      "prompt_service.py"
+    ],
+    "relevant_groups": [
+      [
+        "render_published"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-D01",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "文档加载器允许的最大文件大小是多少？",
+    "relevant_documents": [
+      "document_loader.py"
+    ],
+    "relevant_groups": [
+      [
+        "MAX_FILE_SIZE",
+        "20MB"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-D02",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "哪个函数负责加载PDF？",
+    "relevant_documents": [
+      "document_loader.py"
+    ],
+    "relevant_groups": [
+      [
+        "load_pdf"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-D03",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "哪个函数负责加载DOCX？",
+    "relevant_documents": [
+      "document_loader.py"
+    ],
+    "relevant_groups": [
+      [
+        "load_docx"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-D04",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "不支持文件类型时抛出什么异常？",
+    "relevant_documents": [
+      "document_loader.py"
+    ],
+    "relevant_groups": [
+      [
+        "UnsupportedFileType"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-J01",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "prepareRefund是否会立即退款？",
+    "relevant_documents": [
+      "TicketService.java"
+    ],
+    "relevant_groups": [
+      [
+        "prepareRefund",
+        "待确认退款"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-J02",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "哪个方法执行最终退款？",
+    "relevant_documents": [
+      "TicketService.java"
+    ],
+    "relevant_groups": [
+      [
+        "confirmRefund"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-J03",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "退款锁使用什么前缀？",
+    "relevant_documents": [
+      "TicketService.java"
+    ],
+    "relevant_groups": [
+      [
+        "refund:lock:"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-J04",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "退款幂等键保存多久？",
+    "relevant_documents": [
+      "TicketService.java"
+    ],
+    "relevant_groups": [
+      [
+        "24小时"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-E01",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "参数校验异常映射为什么错误码？",
+    "relevant_documents": [
+      "GlobalExceptionHandler.java"
+    ],
+    "relevant_groups": [
+      [
+        "VALIDATION_ERROR"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-E02",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "资源不存在异常返回什么状态码？",
+    "relevant_documents": [
+      "GlobalExceptionHandler.java"
+    ],
+    "relevant_groups": [
+      [
+        "HTTP 404"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-E03",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "冲突异常返回什么状态码？",
+    "relevant_documents": [
+      "GlobalExceptionHandler.java"
+    ],
+    "relevant_groups": [
+      [
+        "HTTP 409"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-E04",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "未知异常使用哪个字段追踪？",
+    "relevant_documents": [
+      "GlobalExceptionHandler.java"
+    ],
+    "relevant_groups": [
+      [
+        "requestId"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-S01",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "SSE心跳事件类型是什么？",
+    "relevant_documents": [
+      "sse_client.ts"
+    ],
+    "relevant_groups": [
+      [
+        "heartbeat"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-S02",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "SSE客户端最多重连几次？",
+    "relevant_documents": [
+      "sse_client.ts"
+    ],
+    "relevant_groups": [
+      [
+        "3次"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-S03",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "SSE重连初始退避时间是多少？",
+    "relevant_documents": [
+      "sse_client.ts"
+    ],
+    "relevant_groups": [
+      [
+        "500毫秒"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-S04",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "收到什么事件后关闭SSE连接？",
+    "relevant_documents": [
+      "sse_client.ts"
+    ],
+    "relevant_groups": [
+      [
+        "done事件"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-G01",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "任务池默认启动多少工作协程？",
+    "relevant_documents": [
+      "worker_pool.go"
+    ],
+    "relevant_groups": [
+      [
+        "8"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-G02",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "任务队列容量是多少？",
+    "relevant_documents": [
+      "worker_pool.go"
+    ],
+    "relevant_groups": [
+      [
+        "256"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-G03",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "单个任务超时时间是多少？",
+    "relevant_documents": [
+      "worker_pool.go"
+    ],
+    "relevant_groups": [
+      [
+        "30秒"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "CODE-G04",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "任务池关闭时最多等待多久？",
+    "relevant_documents": [
+      "worker_pool.go"
+    ],
+    "relevant_groups": [
+      [
+        "10秒"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-A01",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "标准工作日的上下班时间是什么？",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "09:30",
+        "18:30"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-A02",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "一个月迟到几次需要经理复核？",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Three late arrivals"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-A03",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "远程办公最晚几点完成考勤？",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "before 10:00"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-A04",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "考勤补正应在几个工作日内提交？",
+    "relevant_documents": [
+      "attendance_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "three business days"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-T01",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "一线城市国内出差酒店每晚报销上限是多少？",
+    "relevant_documents": [
+      "travel_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "CNY 600 per night"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-T02",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "飞行六小时以内应购买什么舱位？",
+    "relevant_documents": [
+      "travel_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "Economy class",
+        "shorter than six hours"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-T03",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "出差每日餐补是多少？",
+    "relevant_documents": [
+      "travel_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "CNY 120"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-T04",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "差旅费用应在多少天内报销？",
+    "relevant_documents": [
+      "travel_policy.pdf"
+    ],
+    "relevant_groups": [
+      [
+        "15 calendar days"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-L01",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "年假需要提前多久申请？",
+    "relevant_documents": [
+      "leave_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "one business day"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-L02",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "病假超过多久需要医疗证明？",
+    "relevant_documents": [
+      "leave_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "longer than two days",
+        "medical certificate"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-L03",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "婚假有多少天？",
+    "relevant_documents": [
+      "leave_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "ten calendar days"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-L04",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "丧假有多少天？",
+    "relevant_documents": [
+      "leave_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "three calendar days"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-E01",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "标准笔记本电脑几年更换一次？",
+    "relevant_documents": [
+      "equipment_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "four years"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-E02",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "设备丢失后多久内上报？",
+    "relevant_documents": [
+      "equipment_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "within two hours"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-E03",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "申请管理员权限需要谁批准？",
+    "relevant_documents": [
+      "equipment_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "security-team approval"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-E04",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "离职员工应在什么时候归还设备？",
+    "relevant_documents": [
+      "equipment_policy.docx"
+    ],
+    "relevant_groups": [
+      [
+        "before the final workday ends"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-I01",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "实习生每周最多工作几天？",
+    "relevant_documents": [
+      "internship_rules.docx"
+    ],
+    "relevant_groups": [
+      [
+        "five days per week"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-I02",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "连续实习最短需要多久？",
+    "relevant_documents": [
+      "internship_rules.docx"
+    ],
+    "relevant_groups": [
+      [
+        "three months"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-I03",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "每名实习生必须安排什么角色？",
+    "relevant_documents": [
+      "internship_rules.docx"
+    ],
+    "relevant_groups": [
+      [
+        "designated mentor"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-I04",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "实习生绩效多久评估一次？",
+    "relevant_documents": [
+      "internship_rules.docx"
+    ],
+    "relevant_groups": [
+      [
+        "once per month"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-X01",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "单张发票超过多少金额需要部门负责人复核？",
+    "relevant_documents": [
+      "expense_rules.md"
+    ],
+    "relevant_groups": [
+      [
+        "超过5000元"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-X02",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "办公用品报销需要附什么材料？",
+    "relevant_documents": [
+      "expense_rules.md"
+    ],
+    "relevant_groups": [
+      [
+        "采购明细"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-X03",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "招待费用报销需要注明什么？",
+    "relevant_documents": [
+      "expense_rules.md"
+    ],
+    "relevant_groups": [
+      [
+        "参与人员",
+        "业务目的"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "HR-X04",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "电子发票能否重复提交？",
+    "relevant_documents": [
+      "expense_rules.md"
+    ],
+    "relevant_groups": [
+      [
+        "不得重复提交"
+      ]
+    ],
+    "question_type": "single_document_fact"
+  },
+  {
+    "id": "NEG-01",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "生产日志是否允许记录用户密码？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-02",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "员工婚假一共有多少天？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-03",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "黑钻会员有多少附加行李？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-04",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "一线城市酒店报销上限是多少？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-05",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "星云特惠票允许免费改签吗？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-06",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "年假需要提前多久申请？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-07",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "API分页最大允许多少条？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-08",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "退款锁的前缀是什么？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-09",
+    "knowledge_base_key": "01_airline",
+    "knowledge_base_name": "星云航空业务知识库",
+    "query": "公司2027年的年终奖是多少？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-10",
+    "knowledge_base_key": "04_hr",
+    "knowledge_base_name": "人事行政制度知识库",
+    "query": "董事会下一次会议是什么时间？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-11",
+    "knowledge_base_key": "02_engineering",
+    "knowledge_base_name": "企业研发规范知识库",
+    "query": "量子计算集群有多少台服务器？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  },
+  {
+    "id": "NEG-12",
+    "knowledge_base_key": "03_code",
+    "knowledge_base_name": "代码实现知识库",
+    "query": "公司CEO的家庭住址是什么？",
+    "relevant_documents": [],
+    "relevant_groups": [],
+    "question_type": "no_answer"
+  }
+]

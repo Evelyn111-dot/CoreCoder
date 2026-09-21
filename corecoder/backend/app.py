@@ -22,6 +22,7 @@ from pymysql.err import IntegrityError
 from corecoder import Agent, LLM
 from corecoder.rag import (
     DashScopeEmbedder,
+    QdrantVectorStore,
     RagPipeline,
 )
 from corecoder.tools import (
@@ -81,23 +82,27 @@ def create_app(
         base_url=settings.base_url,
     )
 
-    rag = (
-        rag
-        or RagPipeline(
-            DashScopeEmbedder(
-                api_key=(
-                    settings.api_key
-                )
+    if rag is None:
+        vector_store = QdrantVectorStore(
+            path=str(
+                settings.qdrant_path
             ),
-            top_k=(
-                settings.rag_top_k
+            collection_name=(
+                settings.qdrant_collection
             ),
+        )
+
+        rag = RagPipeline(
+            embedder=DashScopeEmbedder(
+                api_key=settings.api_key,
+            ),
+            store=vector_store,
+            top_k=settings.rag_top_k,
             score_threshold=(
                 settings
                 .rag_score_threshold
             ),
         )
-    )
 
     def agent_factory():
         tools = [
@@ -378,37 +383,46 @@ def create_app(
         "/v1/knowledge/search"
     )
     def search(
-        body: SearchRequest,
+            body: SearchRequest,
     ):
+        if (
+                knowledge_repository.get_base(
+                    body.knowledge_base_id
+                )
+                is None
+        ):
+            raise HTTPException(
+                status_code=404,
+                detail="知识库不存在",
+            )
+
         result = rag.retrieve(
-            body.query
+            query=body.query,
+            top_k=body.top_k,
+            knowledge_base_id=(
+                body.knowledge_base_id
+            ),
         )
 
         return {
+            "knowledge_base_id": (
+                body.knowledge_base_id
+            ),
             "query": body.query,
             "items": [
                 {
                     "content": (
-                        item
-                        .chunk
-                        .content
+                        item.chunk.content
                     ),
                     "source": (
-                        item
-                        .chunk
-                        .source
+                        item.chunk.source
                     ),
                     "metadata": (
-                        item
-                        .chunk
-                        .metadata
+                        item.chunk.metadata
                     ),
-                    "score": (
-                        item.score
-                    ),
+                    "score": item.score,
                 }
-                for item
-                in result.items
+                for item in result.items
             ],
         }
 

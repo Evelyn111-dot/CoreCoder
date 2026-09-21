@@ -104,12 +104,25 @@ class Settings(BaseSettings):
         validation_alias="RAG_SCORE_THRESHOLD",
     )
 
+    qdrant_path: Path = Field(
+        default=Path("data/qdrant"),
+        validation_alias="QDRANT_PATH",
+    )
+
+    qdrant_collection: str = Field(
+        default="corecoder_chunks",
+        min_length=1,
+        validation_alias="QDRANT_COLLECTION",
+    )
+
     agent_max_rounds: int = Field(
         default=15,
         ge=1,
         le=100,
         validation_alias="AGENT_MAX_ROUNDS",
     )
+
+    rag_score_threshold: float = 0.48
 
     agent_max_context_tokens: int = Field(
         default=128_000,

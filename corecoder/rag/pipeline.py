@@ -11,6 +11,7 @@ from .document import (
 )
 from .embedding import BaseEmbedder
 from .vector_store import (
+    BaseVectorStore,
     InMemoryVectorStore,
     SearchResult,
 )
@@ -26,22 +27,22 @@ class RagPipeline:
     """负责知识入库、向量检索和上下文组装。"""
 
     def __init__(
-        self,
-        embedder: BaseEmbedder,
-        store: InMemoryVectorStore
-        | None = None,
-        top_k: int = 5,
-        score_threshold: float = 0.25,
+            self,
+            embedder: BaseEmbedder,
+            store: BaseVectorStore | None = None,
+            top_k: int = 5,
+            score_threshold: float = 0.0,
     ):
         self.embedder = embedder
 
-        self.store = (
-            store
-            or InMemoryVectorStore()
-        )
+        if store is None:
+            self.store = (
+                InMemoryVectorStore()
+            )
+        else:
+            self.store = store
 
         self.top_k = top_k
-
         self.score_threshold = (
             score_threshold
         )
@@ -53,6 +54,7 @@ class RagPipeline:
         paths: list[str | Path],
         chunk_size: int = 800,
         chunk_overlap: int = 100,
+        metadata: dict | None = None,
     ) -> int:
         """读取、切片、向量化并保存文档。"""
 
@@ -64,6 +66,11 @@ class RagPipeline:
             document = load_document(
                 str(path)
             )
+
+            if metadata:
+                document.metadata.update(
+                    metadata
+                )
 
             file_chunks = (
                 split_document(
@@ -111,6 +118,7 @@ class RagPipeline:
         self,
         query: str,
         top_k: int | None = None,
+        knowledge_base_id: int | None = None,
     ) -> RetrievalResult:
         """检索与问题最相似的知识切片。"""
 
@@ -131,6 +139,14 @@ class RagPipeline:
                 "top_k 必须大于 0"
             )
 
+        if (
+            knowledge_base_id is not None
+            and knowledge_base_id <= 0
+        ):
+            raise ValueError(
+                "knowledge_base_id 必须大于 0"
+            )
+
         vector = (
             self.embedder
             .embed_query(
@@ -144,6 +160,11 @@ class RagPipeline:
                 .search_with_scores(
                     vector,
                     actual_top_k,
+                    filters=(
+                        {"knowledge_base_id": knowledge_base_id}
+                        if knowledge_base_id is not None
+                        else None
+                    ),
                 )
             )
 
