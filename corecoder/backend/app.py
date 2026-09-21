@@ -102,6 +102,28 @@ def create_app(
                 settings
                 .rag_score_threshold
             ),
+            hybrid_enabled=(
+                settings
+                .rag_hybrid_enabled
+            ),
+            hybrid_candidate_multiplier=(
+                settings
+                .rag_hybrid_candidate_multiplier
+            ),
+            keyword_score_threshold=(
+                settings
+                .rag_keyword_score_threshold
+            ),
+            rrf_rank_constant=(
+                settings
+                .rag_rrf_rank_constant
+            ),
+            vector_weight=(
+                settings.rag_vector_weight
+            ),
+            keyword_weight=(
+                settings.rag_keyword_weight
+            ),
         )
 
     def agent_factory():
@@ -420,7 +442,26 @@ def create_app(
                     "metadata": (
                         item.chunk.metadata
                     ),
+
+                    # RRF融合后的最终排序分数。
                     "score": item.score,
+
+                    # 原始向量相似度，
+                    # 纯关键词命中时可能为None。
+                    "vector_score": (
+                        item.vector_score
+                    ),
+
+                    # 原始BM25分数，
+                    # 纯向量命中时可能为None。
+                    "keyword_score": (
+                        item.keyword_score
+                    ),
+
+                    # vector、keyword或hybrid。
+                    "retrieval_method": (
+                        item.retrieval_method
+                    ),
                 }
                 for item in result.items
             ],

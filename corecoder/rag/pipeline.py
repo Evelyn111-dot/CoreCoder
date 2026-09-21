@@ -10,6 +10,10 @@ from .document import (
     split_document,
 )
 from .embedding import BaseEmbedder
+from .hybrid import (
+    BM25Retriever,
+    ReciprocalRankFusion,
+)
 from .vector_store import (
     BaseVectorStore,
     InMemoryVectorStore,
@@ -24,14 +28,20 @@ class RetrievalResult:
 
 
 class RagPipeline:
-    """负责知识入库、向量检索和上下文组装。"""
+    """负责知识入库、混合检索和上下文组装。"""
 
     def __init__(
-            self,
-            embedder: BaseEmbedder,
-            store: BaseVectorStore | None = None,
-            top_k: int = 5,
-            score_threshold: float = 0.0,
+        self,
+        embedder: BaseEmbedder,
+        store: BaseVectorStore | None = None,
+        top_k: int = 5,
+        score_threshold: float = 0.0,
+        hybrid_enabled: bool = True,
+        hybrid_candidate_multiplier: int = 3,
+        keyword_score_threshold: float = 1.0,
+        rrf_rank_constant: int = 60,
+        vector_weight: float = 1.0,
+        keyword_weight: float = 0.3,
     ):
         self.embedder = embedder
 
@@ -43,8 +53,52 @@ class RagPipeline:
             self.store = store
 
         self.top_k = top_k
+
         self.score_threshold = (
             score_threshold
+        )
+
+        self.hybrid_enabled = (
+            hybrid_enabled
+        )
+
+        if (
+            hybrid_candidate_multiplier
+            < 1
+        ):
+            raise ValueError(
+                "hybrid_candidate_multiplier "
+                "必须大于等于 1"
+            )
+
+        if keyword_score_threshold < 0:
+            raise ValueError(
+                "keyword_score_threshold "
+                "不能小于 0"
+            )
+
+        self.hybrid_candidate_multiplier = (
+            hybrid_candidate_multiplier
+        )
+
+        self.keyword_score_threshold = (
+            keyword_score_threshold
+        )
+
+        self.keyword_retriever = (
+            BM25Retriever()
+        )
+
+        self.fusion = ReciprocalRankFusion(
+            rank_constant=(
+                rrf_rank_constant
+            ),
+            vector_weight=(
+                vector_weight
+            ),
+            keyword_weight=(
+                keyword_weight
+            ),
         )
 
         self._lock = RLock()
@@ -99,7 +153,7 @@ class RagPipeline:
 
         with self._lock:
             # 同一路径重新入库时，
-            # 先删除旧切片。
+            # 先删除旧切片，避免重复数据。
             for path in paths:
                 self.store.delete_by_source(
                     str(path)
@@ -110,9 +164,7 @@ class RagPipeline:
                 vectors,
             )
 
-        return len(
-            chunks
-        )
+        return len(chunks)
 
     def retrieve(
         self,
@@ -120,12 +172,12 @@ class RagPipeline:
         top_k: int | None = None,
         knowledge_base_id: int | None = None,
     ) -> RetrievalResult:
-        """检索与问题最相似的知识切片。"""
+        """执行向量与BM25混合检索。"""
 
         if self.document_count == 0:
             return RetrievalResult(
-                query,
-                [],
+                query=query,
+                items=[],
             )
 
         actual_top_k = (
@@ -144,10 +196,31 @@ class RagPipeline:
             and knowledge_base_id <= 0
         ):
             raise ValueError(
-                "knowledge_base_id 必须大于 0"
+                "knowledge_base_id "
+                "必须大于 0"
             )
 
-        vector = (
+        filters = (
+            {
+                "knowledge_base_id":
+                    knowledge_base_id
+            }
+            if knowledge_base_id
+            is not None
+            else None
+        )
+
+        # 最终需要5条时，两个通道各自先召回15条，
+        # 给RRF留下足够的重排候选。
+        candidate_k = actual_top_k
+
+        if self.hybrid_enabled:
+            candidate_k *= (
+                self
+                .hybrid_candidate_multiplier
+            )
+
+        query_vector = (
             self.embedder
             .embed_query(
                 query
@@ -155,31 +228,69 @@ class RagPipeline:
         )
 
         with self._lock:
-            items = (
+            vector_items = (
                 self.store
                 .search_with_scores(
-                    vector,
-                    actual_top_k,
-                    filters=(
-                        {"knowledge_base_id": knowledge_base_id}
-                        if knowledge_base_id is not None
-                        else None
-                    ),
+                    query_vector=query_vector,
+                    top_k=candidate_k,
+                    filters=filters,
                 )
             )
 
-        filtered_items = [
+            if self.hybrid_enabled:
+                chunks = (
+                    self.store
+                    .list_chunks(
+                        filters=filters
+                    )
+                )
+            else:
+                chunks = []
+
+        # 先过滤低相似度向量结果。
+        filtered_vector_items = [
             item
-            for item in items
+            for item in vector_items
             if (
                 item.score
                 >= self.score_threshold
             )
         ]
 
+        if not self.hybrid_enabled:
+            items = (
+                filtered_vector_items[
+                    :actual_top_k
+                ]
+            )
+
+        else:
+            keyword_items = (
+                self.keyword_retriever
+                .search(
+                    query=query,
+                    chunks=chunks,
+                    top_k=candidate_k,
+                    score_threshold=(
+                        self
+                        .keyword_score_threshold
+                    ),
+                )
+            )
+
+            items = self.fusion.fuse(
+                vector_results=(
+                    filtered_vector_items
+                ),
+                keyword_results=(
+                    keyword_items
+                ),
+                top_k=actual_top_k,
+            )
+
         return RetrievalResult(
-            query,
-            filtered_items,
+            query=query,
+            items=items,
         )
 
     def build_context(
@@ -197,10 +308,7 @@ class RagPipeline:
 
         blocks = []
 
-        for (
-            index,
-            item,
-        ) in enumerate(
+        for index, item in enumerate(
             result.items,
             1,
         ):
@@ -212,7 +320,9 @@ class RagPipeline:
             blocks.append(
                 f"[资料 {index} | "
                 f"source={source} | "
-                f"score={item.score:.3f}]\n"
+                f"score={item.score:.3f} | "
+                f"method="
+                f"{item.retrieval_method}]\n"
                 f"{item.chunk.content}"
             )
 

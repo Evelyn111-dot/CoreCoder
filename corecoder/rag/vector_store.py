@@ -12,7 +12,20 @@ from .document import DocumentChunk
 @dataclass(frozen=True)
 class SearchResult:
     chunk: DocumentChunk
+
+    # 最终对外返回的排序分数。
+    # 纯向量检索时是余弦相似度，
+    # 混合检索时是归一化后的RRF分数。
     score: float
+
+    # 原始向量相似度。
+    vector_score: float | None = None
+
+    # 原始BM25分数。
+    keyword_score: float | None = None
+
+    # vector、keyword或者hybrid。
+    retrieval_method: str = "vector"
 
 
 class BaseVectorStore(ABC):
@@ -49,6 +62,13 @@ class BaseVectorStore(ABC):
             source: str,
     ) -> None:
         """删除同一来源产生的全部切片。"""
+
+    @abstractmethod
+    def list_chunks(
+        self,
+        filters: dict | None = None,
+    ) -> list[DocumentChunk]:
+        """列出用于关键词检索的文档切片。"""
 
     @abstractmethod
     def __len__(self) -> int:
@@ -129,12 +149,15 @@ class InMemoryVectorStore(BaseVectorStore):
         ]
 
     def search_with_scores(
-            self,
-            query_vector: list[float],
-            top_k: int = 5,
-            filters: dict | None = None,
+        self,
+        query_vector: list[float],
+        top_k: int = 5,
+        filters: dict | None = None,
     ) -> list[SearchResult]:
-        if not query_vector or top_k <= 0:
+        if (
+            not query_vector
+            or top_k <= 0
+        ):
             raise ValueError(
                 "query_vector 不能为空且 "
                 "top_k 必须大于 0"
@@ -145,29 +168,43 @@ class InMemoryVectorStore(BaseVectorStore):
         if filters:
             candidates = [
                 (chunk, vector)
-                for chunk, vector in self._items
+                for chunk, vector
+                in self._items
                 if all(
-                    chunk.metadata.get(key)
-                    == expected_value
-                    for key, expected_value
+                    chunk.metadata.get(
+                        key
+                    ) == expected_value
+                    for (
+                        key,
+                        expected_value,
+                    )
                     in filters.items()
                 )
             ]
 
-        ranked = [
-            SearchResult(
-                chunk=chunk,
-                score=self._cosine_similarity(
+        ranked = []
+
+        for chunk, vector in candidates:
+            score = (
+                self._cosine_similarity(
                     query_vector,
                     vector,
-                ),
+                )
             )
-            for chunk, vector in candidates
-        ]
+
+            ranked.append(
+                SearchResult(
+                    chunk=chunk,
+                    score=score,
+                    vector_score=score,
+                )
+            )
 
         return sorted(
             ranked,
-            key=lambda item: item.score,
+            key=lambda item: (
+                item.score
+            ),
             reverse=True,
         )[:top_k]
 
@@ -179,6 +216,30 @@ class InMemoryVectorStore(BaseVectorStore):
             item
             for item in self._items
             if item[0].source != source
+        ]
+
+    def list_chunks(
+        self,
+        filters: dict | None = None,
+    ) -> list[DocumentChunk]:
+        chunks = [
+            chunk
+            for chunk, _ in self._items
+        ]
+
+        if not filters:
+            return chunks
+
+        return [
+            chunk
+            for chunk in chunks
+            if all(
+                chunk.metadata.get(
+                    key
+                ) == value
+                for key, value
+                in filters.items()
+            )
         ]
 
     def clear(self) -> None:
@@ -481,11 +542,17 @@ class QdrantVectorStore(BaseVectorStore):
                 with_payload=True,
             )
         )
-
         results = []
 
         for point in response.points:
-            payload = point.payload or {}
+            payload = (
+                point.payload
+                or {}
+            )
+
+            score = float(
+                point.score
+            )
 
             results.append(
                 SearchResult(
@@ -509,8 +576,10 @@ class QdrantVectorStore(BaseVectorStore):
                             or {}
                         ),
                     ),
-                    score=float(
-                        point.score
+                    score=score,
+                    vector_score=score,
+                    retrieval_method=(
+                        "vector"
                     ),
                 )
             )
@@ -555,6 +624,93 @@ class QdrantVectorStore(BaseVectorStore):
             self._client.delete_collection(
                 self.collection_name
             )
+
+    def list_chunks(
+        self,
+        filters: dict | None = None,
+    ) -> list[DocumentChunk]:
+        """从Qdrant分页读取指定知识库的Chunk。"""
+
+        if not self._collection_exists():
+            return []
+
+        from qdrant_client import models
+
+        query_filter = None
+
+        if filters:
+            query_filter = models.Filter(
+                must=[
+                    models.FieldCondition(
+                        key=(
+                            f"metadata.{key}"
+                        ),
+                        match=(
+                            models.MatchValue(
+                                value=value
+                            )
+                        ),
+                    )
+                    for key, value
+                    in filters.items()
+                ]
+            )
+
+        chunks: list[
+            DocumentChunk
+        ] = []
+
+        offset = None
+
+        while True:
+            points, offset = (
+                self._client.scroll(
+                    collection_name=(
+                        self.collection_name
+                    ),
+                    scroll_filter=(
+                        query_filter
+                    ),
+                    limit=256,
+                    offset=offset,
+                    with_payload=True,
+                    with_vectors=False,
+                )
+            )
+
+            for point in points:
+                payload = (
+                    point.payload
+                    or {}
+                )
+
+                chunks.append(
+                    DocumentChunk(
+                        content=str(
+                            payload.get(
+                                "content",
+                                "",
+                            )
+                        ),
+                        source=str(
+                            payload.get(
+                                "source",
+                                "",
+                            )
+                        ),
+                        metadata=dict(
+                            payload.get(
+                                "metadata"
+                            )
+                            or {}
+                        ),
+                    )
+                )
+
+            if offset is None:
+                break
+
+        return chunks
 
     def __len__(self) -> int:
         if not self._collection_exists():
