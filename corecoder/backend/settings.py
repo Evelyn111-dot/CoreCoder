@@ -183,6 +183,20 @@ class Settings(BaseSettings):
             "RAG_RRF_RANK_CONSTANT"
         ),
     )
+    """一次RAG资料最多占用多少Token"""
+    rag_context_max_tokens: int = Field(
+        default=4_000,
+        ge=100,
+        le=100_000,
+        validation_alias="RAG_CONTEXT_MAX_TOKENS",
+    )
+    """最多允许多少个Chunk进入模型"""
+    rag_context_max_chunks: int = Field(
+        default=10,
+        ge=1,
+        le=100,
+        validation_alias="RAG_CONTEXT_MAX_CHUNKS",
+    )
 
     qdrant_path: Path = Field(
         default=Path("data/qdrant"),

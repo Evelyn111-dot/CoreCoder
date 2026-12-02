@@ -47,12 +47,20 @@ from .schemas import (
     CreatePromptRequest,
     CreatePromptVersionRequest,
 )
+
+from corecoder.rag import (
+    ContextBuilder,
+    DashScopeEmbedder,
+    QdrantVectorStore,
+    RagPipeline,
+)
+
 from .services import (
     KnowledgeService,
     SessionService,
 )
 from .settings import Settings
-
+from corecoder.runtime import RuntimeHarness
 
 log = logging.getLogger(
     __name__
@@ -123,6 +131,14 @@ def create_app(
             ),
             keyword_weight=(
                 settings.rag_keyword_weight
+            ),
+            context_builder=ContextBuilder(
+                max_tokens=(
+                    settings.rag_context_max_tokens
+                ),
+                max_chunks=(
+                    settings.rag_context_max_chunks
+                ),
             ),
         )
 
@@ -504,69 +520,34 @@ def create_app(
 
         def run():
             try:
+                harness = RuntimeHarness(agent)
                 with lock:
-                    agent.chat(
-                        body.message,
-                        on_token=(
-                            lambda token:
-                            events.put(
-                                {
-                                    "type": (
-                                        "token"
-                                    ),
-                                    "content": (
-                                        token
-                                    ),
-                                }
-                            )
-                        ),
-                        on_tool=(
-                            lambda name, arguments:
-                            events.put(
-                                {
-                                    "type": (
-                                        "tool"
-                                    ),
-                                    "name": (
-                                        name
-                                    ),
-                                    "arguments": (
-                                        arguments
-                                    ),
-                                }
-                            )
-                        ),
+                    harness.run(
+                        user_input=body.message,
+                        session_id=session_id,
+                        on_token=lambda token: events.put({
+                            "type": "token",
+                            "content": token,
+                        }),
+                        on_tool=lambda name, arguments: events.put({
+                            "type": "tool",
+                            "name": name,
+                            "arguments": arguments,
+                        }),
                     )
 
-                events.put(
-                    {
-                        "type": "done"
-                    }
-                )
-
+                events.put({"type": "done"})
             except Exception:
-                log.exception(
-                    "Agent execution failed"
-                )
+                log.exception("Agent execution failed")
 
-                events.put(
-                    {
-                        "type": "error",
-                        "code": (
-                            "AGENT_ERROR"
-                        ),
-                        "content": (
-                            "Agent execution "
-                            "failed"
-                        ),
-                    }
-                )
+                events.put({
+                    "type": "error",
+                    "code": "AGENT_ERROR",
+                    "content": "Agent execution failed",
+                })
 
             finally:
-                events.put(
-                    None
-                )
-
+                events.put(None)
         thread = threading.Thread(
             target=run,
             daemon=True,

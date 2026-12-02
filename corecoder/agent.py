@@ -20,7 +20,7 @@ from .tools import ALL_TOOLS
 from .tools.agent import AgentTool
 from .tools.base import Tool
 from .tools.todo import TodoWriteTool
-
+import time
 
 class Agent:
     def __init__(
@@ -72,17 +72,42 @@ class Agent:
     def _tool_schemas(self) -> list[dict]:
         return [t.schema() for t in self.tools]
 
-    def chat(self, user_input: str, on_token=None, on_tool=None) -> str:
+    def chat(self, user_input: str, on_token=None, on_tool=None, trace=None, request_id =None) -> str:
         """Process one user message. May involve multiple LLM/tool rounds."""
         self.messages.append({"role": "user", "content": user_input})
         self.context.maybe_compress(self.messages, self.llm)
 
         for _ in range(self.max_rounds):
-            resp = self.llm.chat(
-                messages=self._full_messages(),
-                tools=self._tool_schemas(),
-                on_token=on_token,
-            )
+            start_time = time.perf_counter()
+
+            try:
+                resp = self.llm.chat(
+                    messages=self._full_messages(),
+                    tools=self._tool_schemas(),
+                    on_token=on_token,
+                )
+
+            except Exception as exc:
+                if trace:
+                    trace.record_event(
+                        request_id=request_id,
+                        event_type="llm",
+                        name="chat",
+                        duration_ms=(time.perf_counter() - start_time) * 1000,
+                        status="failed",
+                        error=str(exc),
+                    )
+                raise
+
+            else:
+                if trace:
+                    trace.record_event(
+                        request_id=request_id,
+                        event_type="llm",
+                        name="chat",
+                        duration_ms=(time.perf_counter() - start_time) * 1000,
+                        status="success",
+                    )
 
             # no tool calls -> LLM is done, return text
             if not resp.tool_calls:
@@ -100,7 +125,11 @@ class Agent:
                         on_tool(tc.name, tc.arguments)
                     result = self._pre_hooks(tc) or self._permit(tc)
                     if result is None:
-                        result = self._exec_tool(tc)
+                        result = self._exec_tool_with_trace(
+                            tc,
+                            trace=trace,
+                            request_id=request_id,
+                        )
                         self._post_hooks(tc, result)
                     self.messages.append({
                         "role": "tool",
@@ -109,7 +138,12 @@ class Agent:
                     })
                 else:
                     # parallel execution for multiple tool calls
-                    results = self._exec_tools_parallel(resp.tool_calls, on_tool)
+                    results = self._exec_tools_parallel(
+                        resp.tool_calls,
+                        on_tool=on_tool,
+                        trace=trace,
+                        request_id=request_id,
+                    )
                     for tc, result in zip(resp.tool_calls, results):
                         self.messages.append({
                             "role": "tool",
@@ -171,7 +205,7 @@ class Agent:
         except Exception as e:  # noqa: BLE001
             return f"Error executing {tc.name}: {e}"
 
-    def _exec_tools_parallel(self, tool_calls, on_tool=None) -> list[str]:
+    def _exec_tools_parallel(self, tool_calls, on_tool=None,trace = None,request_id = None) -> list[str]:
         """Run multiple tool calls concurrently using threads.
 
         This is inspired by Claude Code's StreamingToolExecutor which starts
@@ -187,7 +221,7 @@ class Agent:
         results = [self._pre_hooks(tc) or self._permit(tc) for tc in tool_calls]
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             futures = {
-                i: pool.submit(self._exec_tool, tc)
+                i: pool.submit(self._exec_tool_with_trace, tc, trace, request_id)
                 for i, tc in enumerate(tool_calls)
                 if results[i] is None
             }
@@ -196,6 +230,53 @@ class Agent:
         for i in futures:
             self._post_hooks(tool_calls[i], results[i])
         return results
+
+    def _exec_tool_with_trace(
+            self,
+            tc,
+            trace=None,
+            request_id=None,
+    ) -> str:
+        start_time = time.perf_counter()
+
+        try:
+            result = self._exec_tool(tc)
+
+            # _exec_tool catches tool errors and returns them as strings.
+            error_prefixes = (
+                "Error: unknown tool",
+                "Error: bad arguments",
+                "Error executing",
+            )
+
+            is_failed = (
+                    isinstance(result, str)
+                    and result.startswith(error_prefixes)
+            )
+
+            if trace:
+                trace.record_event(
+                    request_id=request_id,
+                    event_type="tool",
+                    name=tc.name,
+                    duration_ms=(time.perf_counter() - start_time) * 1000,
+                    status="failed" if is_failed else "success",
+                    error=result if is_failed else None,
+                )
+
+            return result
+
+        except Exception as exc:
+            if trace:
+                trace.record_event(
+                    request_id=request_id,
+                    event_type="tool",
+                    name=tc.name,
+                    duration_ms=(time.perf_counter() - start_time) * 1000,
+                    status="failed",
+                    error=str(exc),
+                )
+            raise
 
     def _answer_pending_tool_calls(self, tool_calls):
         """Backfill a tool reply for every call that didn't get one.

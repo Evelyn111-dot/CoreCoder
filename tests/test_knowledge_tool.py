@@ -70,9 +70,9 @@ def test_agent_can_choose_top_k():
         top_k=2,
     )
 
-    assert "Result 1" in result
-    assert "Result 2" in result
-    assert "Result 3" not in result
+    assert "[资料 1]" in result
+    assert "[资料 2]" in result
+    assert "[资料 3]" not in result
 
 
 def test_backend_caps_agent_top_k():
@@ -85,7 +85,7 @@ def test_backend_caps_agent_top_k():
         top_k=999,
     )
 
-    assert "Result 3" not in result
+    assert "[资料 3]" not in result
 
     schema = tool.schema()
 

@@ -29,7 +29,12 @@ def test_retrieve_and_build_context():
     )
     result = pipeline.retrieve("Java并发")
     assert result.items[0].chunk.source == "java.md"
-    assert "仅将下列资料作为参考" in pipeline.build_context("Java并发")
+    context = pipeline.build_context(
+        "Java并发"
+    )
+
+    assert "只能根据下列资料回答" in context
+    assert "来源：java.md" in context
 
 
 def test_empty_store_does_not_call_embedding():

@@ -24,6 +24,11 @@ from .vector_store import (
     SearchResult,
 )
 
+from .context_builder import (
+    BuiltContext,
+    ContextBuilder,
+)
+
 
 __all__ = [
     "BaseEmbedder",
@@ -41,4 +46,6 @@ __all__ = [
     "load_document",
     "split_document",
     "tokenize",
+    "BuiltContext",
+    "ContextBuilder",
 ]

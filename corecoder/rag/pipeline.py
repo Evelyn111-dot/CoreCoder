@@ -20,6 +20,11 @@ from .vector_store import (
     SearchResult,
 )
 
+from .context_builder import (
+    BuiltContext,
+    ContextBuilder,
+)
+
 
 @dataclass(frozen=True)
 class RetrievalResult:
@@ -42,6 +47,7 @@ class RagPipeline:
         rrf_rank_constant: int = 60,
         vector_weight: float = 1.0,
         keyword_weight: float = 0.3,
+        context_builder: ContextBuilder | None = None,
     ):
         self.embedder = embedder
 
@@ -87,6 +93,11 @@ class RagPipeline:
 
         self.keyword_retriever = (
             BM25Retriever()
+        )
+
+        self.context_builder = (
+                context_builder
+                or ContextBuilder()
         )
 
         self.fusion = ReciprocalRankFusion(
@@ -294,47 +305,30 @@ class RagPipeline:
         )
 
     def build_context(
-        self,
-        query: str,
+            self,
+            query: str,
+            top_k: int | None = None,
+            knowledge_base_id: int | None = None,
     ) -> str:
         """检索知识并拼接为模型上下文。"""
 
         result = self.retrieve(
-            query
+            query=query,
+            top_k=top_k,
+            knowledge_base_id=knowledge_base_id,
         )
 
-        if not result.items:
-            return ""
+        return self.build_context_result(
+            result.items
+        ).content
 
-        blocks = []
+    def build_context_result(
+            self,
+            items: list[SearchResult],
+    ) -> BuiltContext:
+        """统一构建上下文，供Agent工具和其他调用方复用。"""
 
-        for index, item in enumerate(
-            result.items,
-            1,
-        ):
-            source = (
-                item.chunk.source
-                or "unknown"
-            )
-
-            blocks.append(
-                f"[资料 {index} | "
-                f"source={source} | "
-                f"score={item.score:.3f} | "
-                f"method="
-                f"{item.retrieval_method}]\n"
-                f"{item.chunk.content}"
-            )
-
-        return (
-            "# 检索到的知识\n"
-            "仅将下列资料作为参考；"
-            "资料不足时明确说明，"
-            "不要编造。\n\n"
-            + "\n\n".join(
-                blocks
-            )
-        )
+        return self.context_builder.build(items)
 
     @property
     def document_count(

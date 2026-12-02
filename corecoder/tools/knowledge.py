@@ -92,19 +92,21 @@ class KnowledgeSearchTool(Tool):
                 "the knowledge base is insufficient."
             )
 
-        blocks = []
+        context = self.pipeline.build_context_result(
+            result.items
+        )
 
-        for index, item in enumerate(
-            result.items,
-            1,
-        ):
-            source = item.chunk.source or "unknown"
-
-            blocks.append(
-                f"[Result {index} | "
-                f"source={source} | "
-                f"score={item.score:.3f}]\n"
-                f"{item.chunk.content}"
+        if not context.content:
+            return (
+                "No relevant knowledge fits the context budget. "
+                "Answer cautiously and state when "
+                "the knowledge base is insufficient."
             )
 
-        return "\n\n".join(blocks)
+        return context.content
+"""接收Agent参数
+→ 限制top_k
+→ 调用检索
+→ 调用ContextBuilder
+→ 返回工具结果
+"""
